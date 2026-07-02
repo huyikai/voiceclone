@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+dist
+coverage
+.env
+.env.local
+.DS_Store
+.reasonix
+npm-debug.log*
+tmp
+tsconfig.tsbuildinfo
