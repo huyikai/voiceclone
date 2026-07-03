@@ -54,12 +54,12 @@ export async function processVoiceReplacement({
       return {
         buffer: cloned.audio,
         mimeType: cloned.mimeType,
-        filename: "voiceclone-output.mp3",
+        filename: "voiceclone-output.wav",
         transcript: text
       };
     }
 
-    const clonedAudioPath = join(dir, "cloned.mp3");
+    const clonedAudioPath = join(dir, "cloned.wav");
     const outputVideoPath = join(dir, "output.mp4");
     await import("node:fs/promises").then(({ writeFile }) =>
       writeFile(clonedAudioPath, cloned.audio)

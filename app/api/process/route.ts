@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { MimoApiError } from "@/lib/processing/mimo";
 import { processVoiceReplacement } from "@/lib/processing/pipeline";
 import { isSupportedTargetMimeType, readMimoApiKey } from "@/lib/processing/request";
 
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "处理失败";
-    return jsonError(message, 500);
+    const status = error instanceof MimoApiError ? error.status : 500;
+    return jsonError(message, status);
   }
 }

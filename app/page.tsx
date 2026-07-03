@@ -132,7 +132,7 @@ export default function Home() {
       const contentDisposition = response.headers.get("Content-Disposition") || "";
       const filename =
         contentDisposition.match(/filename="([^"]+)"/)?.[1] ||
-        (blob.type === "video/mp4" ? "voiceclone-output.mp4" : "voiceclone-output.mp3");
+        (blob.type === "video/mp4" ? "voiceclone-output.mp4" : "voiceclone-output.wav");
       const transcript = decodeURIComponent(
         response.headers.get("X-Transcript") || ""
       );
