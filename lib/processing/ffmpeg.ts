@@ -28,6 +28,21 @@ export function normalizeAudio(inputPath: string, outputPath: string) {
   });
 }
 
+// 保留原采样率和声道，仅转封装为 wav，尽量不损失参考音色质量
+export function convertAudioToWav(inputPath: string, outputPath: string) {
+  return new Promise<void>((resolve, reject) => {
+    ffmpeg(inputPath)
+      .noVideo()
+      .audioCodec("pcm_s16le")
+      .format("wav")
+      .on("end", () => resolve())
+      .on("error", (error) =>
+        reject(new Error(`ffmpeg 参考音频转换失败: ${error.message}`))
+      )
+      .save(outputPath);
+  });
+}
+
 export function mergeAudioWithVideo({
   videoPath,
   audioPath,
