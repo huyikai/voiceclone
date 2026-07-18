@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { saveUploadedFile, readFileBuffer } from "@/lib/processing/files";
 import {
+  convertAudioToWav,
   extractAudioFromVideo,
   mergeAudioWithVideo,
   normalizeAudio
@@ -19,13 +20,21 @@ export async function processVoiceReplacement({
   targetFile: File;
 }): Promise<ProcessResult> {
   return withTempWorkspace(async ({ dir }) => {
-    const referencePath = await saveUploadedFile(
+    const referenceInputPath = await saveUploadedFile(
       referenceFile,
       dir,
-      "reference",
-      ".wav"
+      "reference-input",
+      ".bin"
     );
-    const targetPath = await saveUploadedFile(targetFile, dir, "target", ".bin");
+    // Mimo voice clone 只支持 wav/mp3 参考音频，统一转成 wav
+    const referencePath = join(dir, "reference.wav");
+    await convertAudioToWav(referenceInputPath, referencePath);
+    const targetPath = await saveUploadedFile(
+      targetFile,
+      dir,
+      "target-input",
+      ".bin"
+    );
     const normalizedTargetAudioPath = join(dir, "target.wav");
     const isVideo = targetFile.type === "video/mp4";
 
@@ -47,7 +56,7 @@ export async function processVoiceReplacement({
       apiKey,
       text,
       referenceAudio,
-      referenceMimeType: referenceFile.type || "audio/wav"
+      referenceMimeType: "audio/wav"
     });
 
     if (!isVideo) {
