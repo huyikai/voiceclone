@@ -4,7 +4,8 @@ out
 dist
 coverage
 .env
-.env.local
+.env.*
+!.env.example
 .DS_Store
 .reasonix
 npm-debug.log*
